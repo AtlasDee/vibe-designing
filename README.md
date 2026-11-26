@@ -30,7 +30,7 @@
 | **vibe-designing-field** | What·字段 | 功能详细说明里的**搜索 / 编辑 / 列表**三类字段说明表 |
 | **vibe-designing-feature** | What·规则 | 大功能的需求概述、每个功能模块的功能说明表与状态-操作矩阵、章节结构，以及最后一章（第 7 章）的权限节点表、操作日志表 |
 | **vibe-designing-uiux** | What·界面 | 交互概览（画板）、每个功能模块的全屏图＋局部图、有操作步骤的交互步骤链路图、交互说明、复杂功能点的核心业务流程交互图；附 Playwright 出图手册与出图脚本模板 |
-| **vibe-designing-prototype** | 姊妹分件·原型 | 需求 → 可交互 HTML 原型：多源提取、分层归属、控件模式库、交互范式、防坑清单、DOM 断言验证（产原型非 PRD）|
+| **vibe-designing-prototype** | 姊妹分件·原型 | 需求 → 可交互 HTML 原型：多源提取、分层归属、控件模式库、交互范式、后台默认外观对齐 Ant Design Pro v6、防坑清单、DOM 断言验证（产原型非 PRD）|
 | **vibe-designing-qa** | 姊妹分件·测试与验收 | 按时间三段：① 原型交开发前，由没参与编写的人冷读三向比对 BRD、PRD、原型，查漏做、做错、多做；② PRD 定稿后出**测试用例表**（校验/功能/状态流转/权限/展示等，多条件规则用判定表、配置项多时用成对组合）+ **PRD 可验证性体检报告**，按需出**回归测试集**（冒烟 / 改动影响 / 关键路径，附提测准入与测试准出）；③ 提测后出**线上验收记录**、写探索验收章程、判能否上线；验收深度分快速 / 完整 / 回归 / 按改动范围四档，可附健康分；测试环境可由代理在用户已登录的会话里逐条执行，生产环境由人执行。三段共用一套缺陷报告与严重度（产报告、用例与记录，非 PRD）|
 | **vibe-designing-publish** | 姊妹分件·发布 | 成文 PRD md → 发布到云文档（如 Lark/飞书），对齐团队模板样式；⚠️ 会写外部系统：默认只预览不写入，先备份、双向比对，用户确认目标与范围后才写；已有内容默认全量替换 |
 
@@ -85,7 +85,7 @@
 ├── vibe-designing-field.skill        # 内含控件映射 / 报错文案库 / 字段范例等 references
 ├── vibe-designing-feature.skill
 ├── vibe-designing-uiux.skill         # 内含 Playwright 出图手册 + 出图脚本模板
-├── vibe-designing-prototype.skill    # 内含控件模式库与防坑清单
+├── vibe-designing-prototype.skill    # 内含控件模式库、防坑清单与后台默认外观（Ant Design Pro v6）
 ├── vibe-designing-publish.skill      # 内含 API 机制、样式映射、脚本骨架
 ├── vibe-designing-qa.skill           # 测试与验收：原型验收 + 用例与回归 + 线上验收，内含用例设计、回归、缺陷报告、验收记录、探索章程
 ├── vibe-recommend.skill              # 推荐系统知识库：13 章 + 术语表 / 模式表 / 速查表
@@ -143,7 +143,7 @@ pg.locator("aside.config").screenshot(path="part.png")       # 局部图：元�
 
 ### 借鉴来源与许可证
 
-后期又从 7 个开源技能借过规则，**都只借规则思路，不引入工具、不抄原文**：
+后期又从 7 个开源技能、1 个开源前端项目借过规则，**都只借规则思路，不引入工具、不抄原文**：
 
 | 来源 | 借了什么 | 许可证 |
 |---|---|---|
@@ -154,6 +154,7 @@ pg.locator("aside.config").screenshot(path="part.png")       # 局部图：元�
 | [softaworks/agent-toolkit](https://github.com/softaworks/agent-toolkit/tree/main/skills/qa-test-planner) | 回归集按冒烟、关键路径分层；缺陷报告的必备字段；提测准入与测试准出 | MIT |
 | [pramoddutta/qaskills](https://github.com/pramoddutta/qaskills/tree/main/seed-skills/istqb-test-design-techniques) | 多条件规则列判定表、配置项多时用成对组合、状态流转连续两次 | MIT |
 | [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | 本地工作文档的 Obsidian 写法（属性、提示框、双链）；装了它的插件就直接调用，没装时用自己重写的摘要 | MIT |
+| [ant-design/ant-design-pro](https://github.com/ant-design/ant-design-pro) v6 与 [ant-design/ant-design](https://github.com/ant-design/ant-design) | 后台原型的默认外观：混合布局与浅色导航、表单 `filled` 风格、查询表格页结构、antd 6 种子令牌。原型仍是纯静态 HTML，不引入它们的代码与运行时 | MIT |
 
 知识库技能 `vibe-recommend` 的两本来源见上方「附带知识库技能」——项亮《推荐系统实践》与布龙施泰因等《数学手册》第 10 版，只收重组压缩后的框架、公式与决策规则，**不含原文**。
 
