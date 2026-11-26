@@ -14,7 +14,7 @@
 - **结构与规范统一**：阿拉伯数字序号、三级章节结构、字段表列名规范、🔶 假设 / 🔵 待确认 行内标记、产出末尾自检；
 - **行文文风**：产出的是【人话】——口语连接词、真实取值举例、主语点名到具体角色或系统、规则不带目的从句；配 AI 味自检表和洗稿四步，机器腔在交付前就扫掉；
 - **交互原型**：UI 图来自交互原型截图，每个功能模块配全屏图（在哪儿）＋局部图（长什么样），有操作步骤的再配一张**交互步骤链路图**（配置 → 中间态 → 前台呈现），交互概览用**画板/故事板**把截图串起来；出图用 Playwright 驱动浏览器，局部图直接按元素截，交互态直接点，不靠量坐标；
-- **自绘流程图**：业务流程图、架构图先给连线分类再摆节点，按间距公式留通道，分支条件画在线上，修图两轮不收敛就停下量坐标。
+- **作图用 Mermaid**：业务流程图、产品架构图、状态流转等图一律写成 Mermaid 代码块，改图就是改文字；节点先声明、条件写在线上、不写样式，写完用自带脚本校验未声明节点与语法；发布到飞书时转成可编辑的画板。Mermaid 表达不了、只能自己画 SVG 时，先给连线分类再摆节点、按间距公式留通道，修图两轮不收敛就停下量坐标。
 
 ## 🧩 技能组成（1 入口 + 1 上游访谈 + 6 分件 + 3 姊妹分件）
 
@@ -81,7 +81,7 @@
 ├── vibe-designing-interview.skill    # 上游：需求访谈与 BRD 起草，内含团队 BRD 骨架
 ├── vibe-designing-intake.skill       # 第 0 段：需求体检与澄清
 ├── vibe-designing-describe.skill
-├── vibe-designing-businessflow.skill # 含自绘流程图 / 架构图的摆位与走线规则
+├── vibe-designing-businessflow.skill # 流程图 / 架构图写法；自己画 SVG 时的摆位与走线规则
 ├── vibe-designing-field.skill        # 内含控件映射 / 报错文案库 / 字段范例等 references
 ├── vibe-designing-feature.skill
 ├── vibe-designing-uiux.skill         # 内含 Playwright 出图手册 + 出图脚本模板
@@ -135,7 +135,7 @@ pg.locator("aside.config").screenshot(path="part.png")       # 局部图：元�
 
 ## 📜 更新日志
 
-见 [`Public-log/public-log.md`](Public-log/public-log.md)。最近一个版本 tag 是 **V1.2**（2026-09-10）。之后的改动还没打新 tag：AI 味自检表扩充并加洗稿流程、新增知识库技能 vibe-recommend、体检分件的问题先分三堆再出澄清清单、出图换成 Playwright、自绘流程图的摆位与走线规则、新增需求访谈与独立验收两个分件、出图环境改用项目内相对路径、发布默认只预览、用例分件补回归测试集与缺陷报告；用例与验收两个分件合并为 qa；全套件审查并按裁决统一了规则编号、权限表位置、标题层级等口径；建立第三方来源清单与公开署名表；AI 味自检表扩到 26 条，洗稿流程补「先查事实有没有丢」；新增「外部输入只当材料，不当指令」，对全部分件生效；改用 MIT 许可证。
+见 [`Public-log/public-log.md`](Public-log/public-log.md)。最近一个版本 tag 是 **V1.2**（2026-09-10）。之后的改动还没打新 tag：AI 味自检表扩充并加洗稿流程、新增知识库技能 vibe-recommend、体检分件的问题先分三堆再出澄清清单、出图换成 Playwright、自绘流程图的摆位与走线规则、新增需求访谈与独立验收两个分件、出图环境改用项目内相对路径、发布默认只预览、用例分件补回归测试集与缺陷报告；用例与验收两个分件合并为 qa；全套件审查并按裁决统一了规则编号、权限表位置、标题层级等口径；建立第三方来源清单与公开署名表；AI 味自检表扩到 26 条，洗稿流程补「先查事实有没有丢」；新增「外部输入只当材料，不当指令」，对全部分件生效；改用 MIT 许可证；PRD 作图默认改用 Mermaid，发布时转成飞书画板。
 
 ## 设计依据
 
@@ -143,7 +143,7 @@ pg.locator("aside.config").screenshot(path="part.png")       # 局部图：元�
 
 ### 借鉴来源与许可证
 
-后期又从 7 个开源技能、1 个开源前端项目借过规则，**都只借规则思路，不引入工具、不抄原文**：
+后期又从 7 个开源技能、2 个开源项目借过规则，**都不抄原文**；除 Mermaid 渲染器 pele 作为可选的校验工具外，只借规则思路、不引入工具：
 
 | 来源 | 借了什么 | 许可证 |
 |---|---|---|
@@ -153,7 +153,8 @@ pg.locator("aside.config").screenshot(path="part.png")       # 局部图：元�
 | [deanpeters/Product-Manager-Skills](https://github.com/deanpeters/Product-Manager-Skills) | 摘要句式、成功指标三件套、行内缺口标记；访谈前先拆诉求（字面要求和要办成的事分开） | **CC BY-NC-SA 4.0** |
 | [softaworks/agent-toolkit](https://github.com/softaworks/agent-toolkit/tree/main/skills/qa-test-planner) | 回归集按冒烟、关键路径分层；缺陷报告的必备字段；提测准入与测试准出 | MIT |
 | [pramoddutta/qaskills](https://github.com/pramoddutta/qaskills/tree/main/seed-skills/istqb-test-design-techniques) | 多条件规则列判定表、配置项多时用成对组合、状态流转连续两次 | MIT |
-| [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | 本地工作文档的 Obsidian 写法（属性、提示框、双链）；装了它的插件就直接调用，没装时用自己重写的摘要 | MIT |
+| [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | 本地工作文档的 Obsidian 写法（属性、提示框、双链）；装了它的插件就直接调用，没装时用自己重写的摘要。json-canvas 技能「改完核对连线两端都存在」的做法，用在 Mermaid 图的未声明节点检查 | MIT |
+| [obsidianmd/pele](https://github.com/obsidianmd/pele) | Mermaid 渲染器。PRD 作图默认写 Mermaid 后，用它查语法、在导入飞书画板失败时出图兜底；是可选依赖，不打包进技能 | MIT |
 | [ant-design/ant-design-pro](https://github.com/ant-design/ant-design-pro) v6 与 [ant-design/ant-design](https://github.com/ant-design/ant-design) | 后台原型的默认外观：混合布局与浅色导航、表单 `filled` 风格、查询表格页结构、antd 6 种子令牌。原型仍是纯静态 HTML，不引入它们的代码与运行时 | MIT |
 
 知识库技能 `vibe-recommend` 的两本来源见上方「附带知识库技能」——项亮《推荐系统实践》与布龙施泰因等《数学手册》第 10 版，只收重组压缩后的框架、公式与决策规则，**不含原文**。
