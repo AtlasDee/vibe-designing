@@ -3,13 +3,19 @@
 > vibe designing skill 的版本与能力演进（对外脱敏版）。最新在上。
 > 说明：示例验证涉及的真实业务内容、文档名、链接、系统/项目名称均已移除，仅保留技能本身的能力变化。
 
+## 2026-12-12 (76) — 回归自检：description 规则按 Agent Skills 规范说明
+
+技能内容没有变化。自检里 description 超过 1024 字符的报错改为按 Agent Skills 规范上限说明（实测 Codex 不会因此跳过技能，只截断显示），并新增一项：description 不能含尖括号。
+
+---
+
 ## 2026-12-12 (75) — 本机同步同时覆盖 Codex 与 OpenCode
 
 技能内容没有变化，只改了内部的打包同步与自检工具：
 
 - 打包时除了 Claude Code 的个人 skill 目录，本机装了 Codex 的话也同步到 Codex 的个人 skill 目录；没装就跳过。
 - OpenCode 默认就读 Claude Code 的 skill 目录，不另放副本；关掉了这项兼容时，打包会提示改动在 OpenCode 里不生效。
-- 回归自检加两项：Codex 那份与源文件是否一致；description 是否超过 Codex 的 1024 字符上限（超了 Codex 会整个跳过这个 skill）。
+- 回归自检加两项：Codex 那份与源文件是否一致；description 是否超过 Agent Skills 规范的 1024 字符上限、是否含尖括号（skill-creator 的校验脚本判不合格；Codex 加载时不跳过，只给模型看截断的一段）。
 
 ---
 
