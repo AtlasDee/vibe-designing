@@ -30,7 +30,7 @@
 | **vibe-designing-field** | What·字段 | 功能详细说明里的**搜索 / 编辑 / 列表**三类字段说明表 |
 | **vibe-designing-feature** | What·规则 | 大功能的需求概述、每个功能模块的功能说明表与状态-操作矩阵、章节结构，以及最后一章（第 7 章）的权限节点表、操作日志表 |
 | **vibe-designing-uiux** | What·界面 | 交互概览（画板）、每个功能模块的全屏图＋局部图、有操作步骤的交互步骤链路图、交互说明、复杂功能点的核心业务流程交互图；附 Playwright 出图手册与出图脚本模板 |
-| **vibe-designing-prototype** | 姊妹分件·原型 | 需求 → 可交互 HTML 原型：多源提取、分层归属、控件模式库、交互范式、后台默认外观对齐 Ant Design Pro v6、防坑清单、DOM 断言验证（产原型非 PRD）|
+| **vibe-designing-prototype** | 姊妹分件·产品设计 | 产品设计（产出可交互 HTML 原型）：界面与交互设计、设计系统（主题方向 / 令牌 / 组件目录）、流程与引导设计、设计方案提案；多源提取、分层归属、控件模式库、交互范式、后台默认外观对齐 Ant Design Pro v6、C 端默认外观对齐 Ant Design Mobile、防坑清单、DOM 断言验证（产原型非 PRD）|
 | **vibe-designing-qa** | 姊妹分件·测试与验收 | 按时间三段：① 原型交开发前，由没参与编写的人冷读三向比对 BRD、PRD、原型，查漏做、做错、多做；② PRD 定稿后出**测试用例表**（校验/功能/状态流转/权限/展示等，多条件规则用判定表、配置项多时用成对组合）+ **PRD 可验证性体检报告**，按需出**回归测试集**（冒烟 / 改动影响 / 关键路径，附提测准入与测试准出）；③ 提测后出**线上验收记录**、写探索验收章程、判能否上线；验收深度分快速 / 完整 / 回归 / 按改动范围四档，可附健康分；测试环境可由代理在用户已登录的会话里逐条执行，生产环境由人执行。三段共用一套缺陷报告与严重度（产报告、用例与记录，非 PRD）|
 | **vibe-designing-publish** | 姊妹分件·发布 | 成文 PRD md → 发布到云文档（如 Lark/飞书），对齐团队模板样式；⚠️ 会写外部系统：默认只预览不写入，先备份、双向比对，用户确认目标与范围后才写；已有内容默认全量替换 |
 | **vibe-designing-tutorial** | 姊妹分件·配置教程 | 面向运营的配置教程 / 操作手册：以真实系统为准（登录只读核对、截图加圈注并脱敏）；固定版式「摘要 → 每件事（效果 → 界面示意图 → 配置步骤 → 规则说明）→ 清单与速查」；一次问全口径边界；口径冲突先摆出来、教程先按使用方口径写并记入备注台账；过程信息进备注，冷读审核后才交付（产教程非 PRD）|
@@ -86,7 +86,7 @@
 ├── vibe-designing-field.skill        # 内含控件映射 / 报错文案库 / 字段范例等 references
 ├── vibe-designing-feature.skill
 ├── vibe-designing-uiux.skill         # 内含 Playwright 出图手册 + 出图脚本模板
-├── vibe-designing-prototype.skill    # 内含控件模式库、防坑清单与后台默认外观（Ant Design Pro v6）
+├── vibe-designing-prototype.skill    # 产品设计：控件模式库、防坑清单、后台 / C 端默认外观（Ant Design Pro v6 / Ant Design Mobile）、设计系统、流程与引导、H5 落地细节
 ├── vibe-designing-publish.skill      # 内含 API 机制、样式映射、脚本骨架
 ├── vibe-designing-qa.skill           # 测试与验收：原型验收 + 用例与回归 + 线上验收，内含用例设计、回归、缺陷报告、验收记录、探索章程
 ├── vibe-designing-tutorial.skill     # 配置教程：真实系统核对、截图规范、教程版式、备注与审核
@@ -157,6 +157,15 @@ pg.locator("aside.config").screenshot(path="part.png")       # 局部图：元�
 | [pramoddutta/qaskills](https://github.com/pramoddutta/qaskills/tree/main/seed-skills/istqb-test-design-techniques) | 多条件规则列判定表、配置项多时用成对组合、状态流转连续两次 | MIT |
 | [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | 本地工作文档的 Obsidian 写法（属性、提示框、双链）；装了它的插件就直接调用，没装时用自己重写的摘要。json-canvas 技能「改完核对连线两端都存在」的做法，用在 Mermaid 图的未声明节点检查 | MIT |
 | [obsidianmd/pele](https://github.com/obsidianmd/pele) | Mermaid 渲染器。PRD 作图默认写 Mermaid 后，用它查语法、在导入飞书画板失败时出图兜底；是可选依赖，不打包进技能 | MIT |
+| [ant-design/ant-design-mobile](https://github.com/ant-design/ant-design-mobile) | C 端原型的默认外观：375 手机壳、`--adm-*` 令牌、导航栏 / 底部导航 / 弹层 / 状态页的尺寸与画法。原型仍是纯静态 HTML，不引入组件库 | MIT |
+| [wondelai/skills](https://github.com/wondelai/skills) | C 端原型体验走查：可用性十条与 Krug 检查、看得出与看得懂、视觉层级诊断、暗模式与诚实性检查、微交互检查项、习惯循环（只用来识别已有机制，并设了负责任游戏边界）；C 端手机壳的 iOS 尺寸与系统权限申请时机；C 端改版的走查顺序与走查小结、新手引导写法、游戏化检查；设计方案写成可验证的假设、设计时按触发 / 规则 / 反馈 / 循环定微交互。自己重写摘要 | MIT |
+| [ceorkm/mobile-app-ui-design](https://github.com/ceorkm/mobile-app-ui-design) | 走查里的触屏专项检查项（拇指区、点击区、空态不留白）。视觉规则没借 | README 声明 MIT（仓库无 LICENSE 文件）|
+| [anthropics/skills · frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | 只有风格方向时的做法：先出风格方案、对照用户原话检查默认值。用自己的话重写 | Apache-2.0 |
+| [Ludi-Herry/mobile-design-system-skill](https://github.com/Ludi-Herry/mobile-design-system-skill) | C 端 H5 落地细节与自查：安全区、点击区、输入框字号与键盘类型、弹层锁滚动、加载分档、开关 / 勾选 / 单选分工。自己重写 | MIT |
+| [ommakes/Skills · onboarding-flow](https://github.com/ommakes/Skills/tree/main/onboarding-flow) | 引导形状判断（工作台型清单 vs C 端线性序列）、C 端逐屏要点、「必须 / 默认」两级规矩。自己重写，并加了本套件的业务边界 | MIT |
+| [dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill) | 可访问性检查项：不只靠颜色、图标按钮有文字说明、尊重减少动态效果、大字对比度分档 | MIT |
+| [rikucherry1993/mobile-design-system-skill](https://github.com/rikucherry1993/mobile-design-system-skill) | 设计系统做法：现场拟 2~3 个主题方向、主题决策循环、换主题只改令牌、固定组件目录、样式指南页 | MIT |
+| [nexu-io/open-design](https://github.com/nexu-io/open-design) | 线框流程板：横排手机框、带序号与动词的步骤箭头、批注 | Apache-2.0 |
 | [ant-design/ant-design-pro](https://github.com/ant-design/ant-design-pro) v6 与 [ant-design/ant-design](https://github.com/ant-design/ant-design) | 后台原型的默认外观：混合布局与浅色导航、表单 `filled` 风格、查询表格页结构、antd 6 种子令牌。原型仍是纯静态 HTML，不引入它们的代码与运行时 | MIT |
 
 知识库技能 `vibe-recommend` 的两本来源见上方「附带知识库技能」——项亮《推荐系统实践》与布龙施泰因等《数学手册》第 10 版，只收重组压缩后的框架、公式与决策规则，**不含原文**。
