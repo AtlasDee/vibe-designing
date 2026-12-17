@@ -161,7 +161,7 @@ pg.locator("aside.config").screenshot(path="part.png")       # 局部图：元�
 | [pramoddutta/qaskills](https://github.com/pramoddutta/qaskills/tree/main/seed-skills/istqb-test-design-techniques) | 多条件规则列判定表、配置项多时用成对组合、状态流转连续两次 | MIT |
 | [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | 本地工作文档的 Obsidian 写法（属性、提示框、双链）；装了它的插件就直接调用，没装时用自己重写的摘要。json-canvas 技能「改完核对连线两端都存在」的做法，用在 Mermaid 图的未声明节点检查 | MIT |
 | [obsidianmd/pele](https://github.com/obsidianmd/pele) | Mermaid 渲染器。PRD 作图默认写 Mermaid 后，用它查语法、在导入飞书画板失败时出图兜底；是可选依赖，不打包进技能 | MIT |
-| [ant-design/ant-design-mobile](https://github.com/ant-design/ant-design-mobile) | C 端设计稿的默认外观：375 手机壳、`--adm-*` 令牌、导航栏 / 底部导航 / 弹层 / 状态页的尺寸与画法。设计稿仍是纯静态 HTML，不引入组件库 | MIT |
+| [ant-design/ant-design-mobile](https://github.com/ant-design/ant-design-mobile) | C 端设计稿的默认外观：375 手机壳、`--adm-*` 令牌、导航栏 / 底部导航 / 弹层 / 状态页的尺寸与画法，暗色令牌，表单、选择器、卡片、通告栏等常用组件的尺寸。设计稿仍是纯静态 HTML，不引入组件库 | MIT |
 | [wondelai/skills](https://github.com/wondelai/skills) | C 端设计稿体验走查：可用性十条与 Krug 检查、看得出与看得懂、视觉层级诊断、暗模式与诚实性检查、微交互检查项、习惯循环（只用来识别已有机制）；C 端手机壳的 iOS 尺寸与系统权限申请时机；C 端改版的走查顺序与走查小结、新手引导写法、游戏化检查；设计方案写成可验证的假设、设计时按触发 / 规则 / 反馈 / 循环定微交互。自己重写摘要 | MIT |
 | [ceorkm/mobile-app-ui-design](https://github.com/ceorkm/mobile-app-ui-design) | 走查里的触屏专项检查项（拇指区、点击区、空态不留白）。视觉规则没借 | README 声明 MIT（仓库无 LICENSE 文件）|
 | [anthropics/skills · frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | 只有风格方向时的做法：先出风格方案、对照用户原话检查默认值。用自己的话重写 | Apache-2.0 |
